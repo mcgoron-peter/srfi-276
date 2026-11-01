@@ -4,8 +4,7 @@
   (import (rename (except gambit let-values let*-values)
                   (fltruncate %fltruncate)
                   (flnumerator %flnumerator)
-                  (fldenominator %fldenominator)
-                  (fl+* %fl+*)))
+                  (fldenominator %fldenominator)))
   ;;; Constants
   (export fl-radix fl-precision fl-maximum-exponent fl-fast-fl+*
           fl-minimum-exponent fl-minimum-normalized-exponent
@@ -197,31 +196,7 @@ ___return(exp);")))
    (include "../../lib/srfi/276.maxmin.scm")
    (begin
      (define fl+*
-       ;; This works around a bug in musl. This should be removed when
-       ;; it gets fixed.
-       (if fl-fast-fl+*
-           %fl+*
-             (lambda (x y z)
-               (let ((res (%fl+* x y z)))
-                 (if (flzero? res)
-                     (let ((b1 (flsign-negative? x))
-                           (b2 (flsign-negative? y))
-                           (b3 (flsign-negative? z)))
-#| Special cases:
-    0.0    ; (0.0 0.0 0.0)
-    0.0    ; (0.0 0.0 -0.0)
-    0.0    ; (0.0 -0.0 0.0)
-    -0.0   ; (0.0 -0.0 -0.0)
-    0.0    ; (-0.0 0.0 0.0)
-    -0.0   ; (-0.0 0.0 -0.0)
-    0.0    ; (-0.0 -0.0 0.0)
-    0.0    ; (-0.0 -0.0 -0.0)
-|#
-                       (cond
-                         ((and (not b1) b2 b3) -0.0)
-                         ((and b1 (not b2) b3) -0.0)
-                         (else 0.0)))
-                       res)))))
+       (c-lambda (double double double) double  "fma"))
      (define (flabsdiff x y)
        (flabs (fl- x y)))
      (define flposdiff
