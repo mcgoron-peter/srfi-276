@@ -1128,14 +1128,14 @@ flonums.</p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
-<tr><td><code>(flnormalized-fraction-exponent <var>x</var>)</code></td>
-    <td><var>x</var> = ±0.0</td>
+<tr><td><code>(flnormalized-fraction-exponent ±0.0)</code></td>
     <td></td>
-    <td><var>x</var>, 0</td></tr>
-<tr><td><code>(flnormalized-fraction-exponent <var>x</var>)</code></td>
-    <td><var>x</var> infinite</td>
     <td></td>
-    <td><var>x</var>, unspecified integer</td></tr>
+    <td><code>±inf.0</code>, 0</td></tr>
+<tr><td><code>(flnormalized-fraction-exponent ±inf.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>±inf.0</code>, unspecified integer</td></tr>
 <tr><td><code>(flnormalized-fraction-exponent <var>x</var>)</code></td>
     <td><var>x</var> NaN</td>
     <td></td>
