@@ -2511,7 +2511,7 @@ invalidOperation exception.</li>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
-<tr><td><code>(flcospi ±0.0)</code></td><td></td><td></td><td><code>±0.0</code></td></tr>
+<tr><td><code>(flcospi ±0.0)</code></td><td></td><td></td><td><code>1.0</code></td></tr>
 <tr><td><code>(flcospi x)</code></td><td><var>x</var> = <var>n</var> + ½, <var>n</var> integer</td><td></td><td><code>+0.0</code></td></tr>
 </table>
 
@@ -2597,8 +2597,8 @@ invalidOperation exception.</li>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
-<tr><td><code>(acos +1.0)</code></td><td></td><td></td><td><code>±0.0</code></td></tr>
-<tr><td><code>(acos x)</code></td><td>|<var>x</var>| &gt; 1.0</td><td>invalidOperation</td><td>NaN</td></tr>
+<tr><td><code>(flacos +1.0)</code></td><td></td><td></td><td><code>+0.0</code></td></tr>
+<tr><td><code>(flacos x)</code></td><td>|<var>x</var>| &gt; 1.0</td><td>invalidOperation</td><td>NaN</td></tr>
 </table>
 
 <div class="feature">
