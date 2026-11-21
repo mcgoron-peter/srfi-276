@@ -1067,15 +1067,15 @@ flonums.</p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
-<tr><td><code>(flinteger-fraction <var>x</var>)</code></td>
-    <td><var>x</var> = ±0.0</td>
+<tr><td><code>(flinteger-fraction ±0.0)</code></td>
     <td></td>
-    <td><var>x</var>, <var>x</var></td>
+    <td></td>
+    <td><code>±0.0</code>, <code>±0.0</code></td>
 </tr>
-<tr><td><code>(flinteger-fraction <var>x</var>)</code></td>
-    <td><var>x</var> infinite</td>
+<tr><td><code>(flinteger-fraction ±inf.0)</code></td>
     <td></td>
-    <td><var>x</var>, <code>(flcopysign 0.0 <var>x</var>)</code></td>
+    <td></td>
+    <td><code>±inf.0</code>, <code>±0.0</code></td>
 </tr>
 <tr><td><code>(flinteger-fraction <var>x</var>)</code></td>
     <td><var>x</var> NaN</td>
