@@ -336,7 +336,7 @@ the added procedures</h3>
   <li>The <a href="#flcompound"><code>flcompound</code></a> procedure
       can calculate the repeated multiplication of numbers that cannot be
       represented in the floating point format. The binomial expansion
-      is
+      of <code>flcompound</code> is
       <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
       <msup>
        <mrow>
@@ -438,14 +438,14 @@ the added procedures</h3>
 </p>
 
 <p>
-  If an implementation does support the floating point exception library,
-  then it must implement the exceptions as specified in the description
-  of each procedure and in this paragraph. Procedures should raise
-  the <code>inexact</code> exception when a procedure returns a result
-  that is rounded from the infinitely precise value.  Procedures must
-  raise the <code>overflow</code> exception if they detect that the
-  mathematically exact result is larger in magnitude than the largest
-  finite flonum. Procedures must raise the <code>underflow</code>
+  If an implementation does support the floating point exception
+  library, then it must implement the exceptions as specified in the
+  description of each procedure and in this paragraph. Procedures should
+  raise the <code>inexact-result</code> exception when a procedure
+  returns a result that is rounded from the infinitely precise value.
+  Procedures must raise the <code>overflow</code> exception if they detect
+  that the mathematically exact result is larger in magnitude than the
+  largest finite flonum. Procedures must raise the <code>underflow</code>
   exception if the implementation detects that the returned number lies
   strictly between ±<var>b</var><sup>e<sub>min</sub></sup>. Whether or
   not this is detected before or after rounding is implementation defined.
@@ -604,8 +604,18 @@ the added procedures</h3>
 </dl>
 
 <p>
-  The following libraries are optional, but if present, must export
-  identifiers that act as described:
+  The following describes sublibraries of a library that specifies
+  the flonum type. ⟨Name⟩ is either empty or a flonum type name.
+  If the flonum type is supplied, it must have these sublibraries.
+</p>
+
+<dl>
+<dt><code>(srfi 276 ⟨name⟩ deprecated)</code></dt>
+<dd>Library of deprecated identifiers.</dd>
+</dl>
+
+<p>
+  The following are optional global sublibraries.
 </p>
 
 <dl>
@@ -621,13 +631,18 @@ the added procedures</h3>
 
 <p>
   An implementation may provide libraries with different
-  names than the ones above. Such a library should
-  implement all of the procedures described below. For example,
-  an implementation could provide <code>(srfi 276 posit32)</code> for
+  names than the ones above, as long as they do not conflict with a
+  sublibrary name. Such a library should
+  implement all of the procedures described below.
+</p>
+
+<div class="boxed">
+  <span class="boxed-tag">Rationale</span>:
+  An implementation could provide <code>(srfi 276 posit32)</code> for
   operations on posits, with a similar API to the one below. However,
   posits do not have infinite values, so <code>flinfinite?</code> would
   not be exported.
-</p>
+</div>
 
 <h2 id="library-desc"><a href="#library-desc"></a>Floating-point library</h2>
 
@@ -1021,8 +1036,7 @@ flonums.</p>
 
 <p>
   Return <var>fl</var>×<var>b</var><sup><var>n</var></sup> correctly rounded.
-  The allowed values of <var>n</var> are implementation-dependent and
-  may depend on <var>fl</var>. However, applying the values returned from
+  Applying the values returned from
   <a href="#flnormalized-fraction-exponent"><code>flnormalized-fraction-exponent</code></a>
   to this procedure must return the same flonum (in the sense of <code>eqv?</code>).
 </p>
