@@ -13,6 +13,10 @@
 
 (define (test-fltruncate-remainder-special-cases)
   (test-group "fltruncate-remainder special cases"
+    (test-approximate "(fltruncate-remainder 3.0 0.4)"
+                      0.2
+                      (fltruncate-remainder 3.0 0.4)
+                      1e-6)
     (test-assert "(fltruncate-remainder x 0.0)"
       (true-and-raises 'invalid-operation
         (flnan? (fltruncate-remainder 2.0 0.0))))
