@@ -2531,6 +2531,11 @@ invalidOperation exception.</li>
     <td></td>
     <td><code>±0.0</code></td>
 </tr>
+<tr><td><code>(fltanpi ±inf.0)</code></td>
+    <td></td>
+    <td>invalidOperation</td>
+    <td>NaN</td>
+</tr>
 <tr><td><code>(fltanpi <var>n</var>)</code></td>
     <td><var>n</var> is positive and even, or negative and odd</td>
     <td></td>
@@ -2542,22 +2547,12 @@ invalidOperation exception.</li>
     <td><code>-0.0</code></td>
 </tr>
 <tr><td><code>(fltanpi <var>x</var>)</code></td>
-    <td><var>x</var> = <var>n</var> + ½ for even and positive <var>n</var></td>
+    <td><var>x</var> = <var>n</var> + ½, <var>n</var> <var>n</var> even</td>
     <td>divideByZero</td>
     <td><code>+inf.0</code></td>
 </tr>
 <tr><td><code>(fltanpi <var>x</var>)</code></td>
-    <td><var>x</var> = <var>n</var> - ½ for odd and negative <var>n</var></td>
-    <td>divideByZero</td>
-    <td><code>+inf.0</code></td>
-</tr>
-<tr><td><code>(fltanpi <var>x</var>)</code></td>
-    <td><var>x</var> = <var>n</var> + ½ for odd and positive <var>n</var></td>
-    <td>divideByZero</td>
-    <td><code>-inf.0</code></td>
-</tr>
-<tr><td><code>(fltanpi <var>x</var>)</code></td>
-    <td><var>x</var> = <var>n</var> - ½ for even and negative <var>n</var></td>
+    <td><var>x</var> = <var>n</var> + ½, <var>n</var> odd</td>
     <td>divideByZero</td>
     <td><code>-inf.0</code></td>
 </tr>
