@@ -1062,7 +1062,8 @@ flonums.</p>
 </div>
 <p>
   Returns two values, the integral part of <var>fl</var> as a flonum
-  and the fractional part of <var>fl</var> as a flonum.
+  and the fractional part of <var>fl</var> as a flonum. The returned
+  fractional part, when not NaN, has the same sign as <var>fl</var>.
 </p>
 
 <table>
@@ -1109,7 +1110,7 @@ flonums.</p>
 <tr><td><code>(flexponent ±0.0)</code></td>
     <td></td>
     <td>DivideByZero</td>
-    <td><code>+inf.0</code></td>
+    <td><code>-inf.0</code></td>
 </tr>
 <tr><td><code>(flexponent ±inf.0)</code></td>
     <td></td>
@@ -1123,7 +1124,7 @@ flonums.</p>
 <p>
   Returns two values, a correctly signed fraction <var>y</var> whose
   absolute value is in [1/<var>b</var>,1), and an exact integer exponent
-  <var>e</var> such that <var>fl</var> = <var>y</var>×<var>b</var><sup>n</sup>.
+  <var>e</var> such that <var>fl</var> = <var>y</var>×<var>b</var><sup><var>e</var></sup>.
 </p>
 
 <table>
@@ -1197,8 +1198,8 @@ flonums.</p>
 </div>
 
 <p>Returns true if the sign of <var>fl</var> is negative, and false
-   otherwise. Note that signed zero is not negative, but has a negative
-   sign.
+   otherwise. Signed zero has a negative sign even though it is not
+   negative (in the sense of <code><a href="#flnegativep">flnegative?</a></code>).
 </p>
 
 <div class="boxed">
@@ -1213,8 +1214,7 @@ flonums.</p>
 </div>
 
 <p>Returns true if the sign of <var>fl</var> is positive, and false
-   otherwise. Note that signed zero is not positive, but has a positive
-   sign. This procedure is the opposite of
+   otherwise. This procedure is the opposite of
    <a href="#flsign-negativep"><code>flsign-negative?</code></a>.
 </p>
 
