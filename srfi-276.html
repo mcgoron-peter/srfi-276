@@ -1878,7 +1878,7 @@ invalidOperation exception.</li>
 <tr><td><code>(⟨prefix⟩-quotient <var>x</var> ±inf.0)</code></td>
     <td><var>x</var> is finite</td>
     <td></td>
-    <td><code>(flcopysign 0.0 <var>x</var>)</code></td>
+    <td><code>(flcopysign 0.0 (fl* (flsgn <var>x</var>) ±1.0))</code></td>
 </tr>
 </table>
 
@@ -1921,7 +1921,7 @@ invalidOperation exception.</li>
   This procedure returns two values: the first is the correctly rounded
   remainder as a flonum, and the second is a correctly signed exact integer
   whose magnitude is congruent to the magnitude of <var>q</var> modulo
-  <var>k</var>, where <var>k</var> ≥ 3.
+  2<sup><var>k</var></sup>, where <var>k</var> ≥ 3.
 </p>
 
 <p>
