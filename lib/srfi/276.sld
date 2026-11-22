@@ -18,13 +18,11 @@
   (cond-expand
     (mit (begin
            (define fllog+1 fllog1+)
-           (define fltruncate-quotient flquotient)
            (define flnormal? flnormalized?)
            (define flsubnormal? fldenormalized?)))
     (else
      (import (rename (srfi 144)
                      (fllog1+ fllog+1)
-                     (flquotient fltruncate-quotient)
                      (flnormalized? flnormal?)
                      (fldenormalized? flsubnormal?)))))
 
@@ -89,11 +87,9 @@
    (export flfloor flceiling
            fltruncate
            flround flround-away)
-   (export flquotient flremainder
-           fltruncate-quotient
+   (export flremainder
            fltruncate-remainder
            flremquo
-           flround-quotient
            flround-remainder)
    (export flexp flexp2 flexp10
            flexp-1
@@ -206,7 +202,7 @@
   (include "276.flordered.scm")
   (include "276.maxmin.scm")
   (include "276.round-away.scm")
-  (include "276.round-quotient-and-remainder.scm")
+  (include "276.round-remainder.scm")
   (include "276.fltruncate-remainder.scm")
   (include "276.exp.scm")
   (include "276.flpown.scm")

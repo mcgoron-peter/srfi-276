@@ -5,7 +5,7 @@
 
 include config.makefile
 
-test: gambit-lib/srfi/276.o1 gambit-contrib/srfi/252.o1
+test: gambit-lib/srfi/276.o1 gambit-lib/srfi/276/deprecated.o1 gambit-contrib/srfi/252.o1
 	gsi gambit-lib/ gambit-contrib/ tests/run.scm
 
 gambit-lib/srfi/276.o1: gambit-lib/srfi/276.sld \
@@ -21,6 +21,11 @@ gambit-lib/srfi/276.o1: gambit-lib/srfi/276.sld \
                         lib/srfi/276.trigpi.scm \
                         lib/srfi/276.inverse-trigpi.scm
 	${GSC} -module-ref 'srfi/276' -o gambit-lib/srfi/276.o1 gambit-lib/srfi/276.sld
+
+gambit-lib/srfi/276/deprecated.o1: gambit-lib/srfi/276/deprecated.sld \
+                                   lib/srfi/276/fldiv-and-mod.scm \
+                                   gambit-lib/srfi/276.o1
+	${GSC} -module-ref 'srfi/276/deprecated' -o gambit-lib/srfi/276/deprecated.o1 gambit-lib/ gambit-lib/srfi/276/deprecated.sld
 
 gambit-contrib/srfi/194.o1: gambit-contrib/srfi/194.sld \
                             gambit-contrib/srfi/194-impl.scm \

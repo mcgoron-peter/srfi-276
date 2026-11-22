@@ -1875,17 +1875,10 @@ invalidOperation exception.</li>
     <td></td>
     <td><var>x</var></td>
 </tr>
-<tr><td><code>(⟨prefix⟩-quotient <var>x</var> ±inf.0)</code></td>
-    <td><var>x</var> is finite</td>
-    <td></td>
-    <td><code>(flcopysign 0.0 (fl* (flsgn <var>x</var>) ±1.0))</code></td>
-</tr>
 </table>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#fltruncate-quotient" id="fltruncate-quotient">fltruncate-quotient</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
-<code class="signature">(flquotient <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 <code class="signature">(flremainder <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 <code class="signature">(<a href="#fltruncate-remainder" id="fltruncate-remainder">fltruncate-remainder</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
@@ -1896,15 +1889,13 @@ invalidOperation exception.</li>
 </p>
 
 <p>
-  Then <code>fltruncate-quotient</code> returns <var>q</var> and
-  <code>fltruncate-remainder</code> returns <var>r</var>. The remainder
+  Then <code>fltruncate-remainder</code> returns <var>r</var>. The remainder
   is always correctly rounded.
 </p>
 
 <p>
-  <code>flquotient</code> is a synonym for <code>fltruncate-quotient</code>,
-  and
-  <code>flremainder</code> is a synonym for <code>fltruncate-remainder</code>.
+  The procedure <code>flremainder</code> is a synonym for
+  <code>fltruncate-remainder</code>.
 </p>
 
 <div class="feature">
@@ -1933,7 +1924,6 @@ invalidOperation exception.</li>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flround-quotient" id="flround-quotient">flround-quotient</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 <code class="signature">(<a href="#flround-remainder" id="flround-remainder">flround-remainder</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
 
@@ -1943,7 +1933,6 @@ invalidOperation exception.</li>
 </p>
 
 <p>
-  Then <code>flround-quotient</code> returns <var>q</var> and
   <code>flround-remainder</code> returns <var>r</var>. The remainder
   is always correctly rounded.
 </p>
@@ -3211,6 +3200,55 @@ should round-trip NaNs.</p>
 <p>Equivalent to <code><a href="#fllogp1">fllog+1</a></code>.</p>
 
 <div class="feature">
+<span class="category">(srfi 276 ⟨library⟩ deprecated)<br>procedure</span>
+<code class="signature">(flquotient <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+</div>
+
+<p>
+  Returns truncate(<var>fl<sub>1</sub></var>/<var>fl<sub>2</sub>).
+</p>
+
+<div class="feature">
+<span class="category">(srfi 276 ⟨library⟩ deprecated)<br>procedure</span>
+<code class="signature">(fldiv <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+<code class="signature">(flmod <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+<code class="signature">(fldiv-and-mod <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+</div>
+
+<p>
+  Let <var>q</var> be an integer and <var>r</var> be a number such that
+  <var>fl<sub>1</sub></var> = <var>q</var>×<var>fl<sub>2</sub></var> + <var>r</var>
+  and
+  0 ≤ <var>r</var> &lt; |<var>fl<sub>2</sub></var>|.
+</p>
+
+<p>
+  Then <code>fldiv</code> returns <var>q</var>, <code>flmod</code> returns
+  <var>r</var>, and <code>fldiv-and-mod</code> returns <var>q</var>
+  and <var>r</var>.
+</p>
+
+<div class="feature">
+<span class="category">(srfi 276 ⟨library⟩ deprecated)<br>procedure</span>
+<code class="signature">(fldiv0 <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+<code class="signature">(flmod0 <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+<code class="signature">(fldiv0-and-mod0 <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
+</div>
+
+<p>
+  Let <var>q</var> be an integer and <var>r</var> be a number such that
+  <var>fl<sub>1</sub></var> = <var>q</var>×<var>fl<sub>2</sub></var> + <var>r</var>
+  and
+  &minus;|½×<var>fl<sub>2</sub></var>| ≤ <var>r</var> &lt; |½×<var>fl<sub>2</sub></var>|.
+</p>
+
+<p>
+  Then <code>fldiv0</code> returns <var>q</var>, <code>flmod0</code> returns
+  <var>r</var>, and <code>fldiv0-and-mod0</code> returns <var>q</var>
+  and <var>r</var>.
+</p>
+
+<div class="feature">
 <span class="category">(srfi 276 ⟨library⟩ deprecated)<br>value</span>
 <code class="signature">(fixnum-&gt;flonum <var>fx</var>)</code><br>
 <code class="signature">(real-&gt;flonum <var>x</var>)</code>
@@ -3221,16 +3259,6 @@ should round-trip NaNs.</p>
   to be equivalent to
   <code><a href="#flonum">flonum</a></code>.
 </p>
-
-<div class="boxed">
-<p><span class="boxed-tag">Note</span>:
-  Equivalents to <span class="report-name">R<sup>6</sup>RS</span>’s
-  <code>fldiv-and-mod</code> (and others) are not supplied. These
-  operations are not rounded correctly on most implementations, and
-  there are many different types of results (flonum approximation,
-  <code><a href="#flremquo">flremquo</a></code> style, a bignum) one
-  may wish to obtain from a division operation.
-</p></div>
 
 <h2 id="rounding-mode-library"><a href="#rounding-mode-library"></a>
     Rounding mode libraries</h2>
