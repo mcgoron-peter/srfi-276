@@ -160,7 +160,9 @@ SPDX-License-Identifier: MIT
   ability to inspect properties of the flonum operations, such as rounding
   mode and deviations from IEEE 754 arithmetic. New flonum operations are
   also available, such as serialization and
-  operations corresponding to IEEE 754-2019 and C23.
+  operations corresponding to IEEE 754-2019 and C23. A deprecated identifier
+  library is available for porting code written for SRFI 144 and
+  <span class="report-name">R<sup>6</sup>RS</span>.
 </p>
 
 <h2 id="toc">Table of Contents</h2>
@@ -391,10 +393,10 @@ the added procedures</h3>
 </p>
 
 <p>
-  A <dfn>representation</dfn> is a type of inexact number that has fixed
-  properties, like exponent range and mantissa width. Examples include
-  binary32, binary64, and posit32
-  (<a href="#posit2022">Gustafson 2022</a>).
+  A <dfn>representation</dfn> is a type of inexact real number that has fixed
+  properties. Examples include binary32, binary64, and posit32
+  (<a href="#posit2022">Gustafson 2022</a>). IEEE formats have fixed
+  exponent ranges and significand widths.
 </p>
 
 <p>
@@ -1811,21 +1813,11 @@ invalidOperation exception.</li>
 </p>
 
 <p>
-  The <code>flfloor</code> procedure returns the greatest integer flonum
-  not larger than <var>fl</var>.
+  The <code>flfloor</code>, <code>flceiling</code>, <code>fltruncate</code>,
+  and <code>flround</code> procedures otherwise act like their
+  <span class="report-name">R<sup>7</sup>RS</span> counterparts.
 </p>
-<p>
-  The <code>flceiling</code> procedure returns the least integer flonum
-  not larger than <var>fl</var>.
-</p>
-<p>
-  The <code>fltruncate</code> procedure returns the closest integer flonum
-  whose absolute value is not not larger than the absolute value of <var>fl</var>.
-</p>
-<p>
-  The <code>flround</code> procedure returns the closest integer flonum: when
-  <var>fl</var> is halfway between two integers, it rounds to even.
-</p>
+
 <p>
   The <code>flround-away</code> procedure returns the closest integer
   flonum: when <var>fl</var> is halfway between two integers, it rounds
@@ -1844,7 +1836,7 @@ invalidOperation exception.</li>
   in the <span class="report-name">R<sup>6</sup>RS</span> and
   <a href="https://srfi.schemers.org/srfi-144/">SRFI 144</a> implements
   Scheme’s <code>round</code> ties-to-even behavior, which is the
-  behavior of <code>roundeven</code> in C11.
+  behavior of <code>roundeven</code> in C23.
 </p>
 </div>
 
