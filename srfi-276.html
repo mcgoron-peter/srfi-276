@@ -3507,12 +3507,12 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 
 <p>
   When an implementation advertises that it implements,
-  e.g. <code>flsqrt</code> with one rounding, then it <strong>must
-  not</strong> reorder or optimize the program if it would return
+  e.g. <code>flsqrt</code> with one rounding, then it must
+  not reorder or optimize the program if it would return
   a different result. For example, <code>(fl/ 1.0 (flsqrt x))</code>
   may return a different result if implemented as two operations
   literally, versus as one inverse square root operation. Implementations
-  <strong>may</strong> offer modes that optimize mathematical
+  may offer modes that optimize mathematical
   operations at the expense of reproducibility.
 </p>
 
@@ -3574,10 +3574,10 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
   <a href="https://srfi.schemers.org/srfi-4/">SRFI 4</a> specifies
   f32vectors and f64vectors, and
   <a href="https://srfi.schemers.org/srfi-160/">SRFI 160</a> specifies
-  c64vectors and c128vectors. Implementors <strong>should</strong> make
+  c64vectors and c128vectors. Implementors should make
   the elements of each vector the corresponding representation in the
   table. If the corresponding <code>cond-expand</code> feature is available,
-  then the elements of the number vector <strong>must</strong> be that type.
+  then the elements of the number vector must be that type.
 </p>
 
 <table>
