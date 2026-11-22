@@ -1402,62 +1402,22 @@ flonums.</p>
 
 <div class="feature" id="flintegerp">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flintegerp">flinteger?</a> <var>fl</var>)</code>
+<code class="signature">(<a href="#flintegerp">flinteger?</a> <var>fl</var>)</code><br>
+<code class="signature">(<a id="flzerop" href="#flzerop">flzero?</a> <var>fl</var>)</code><br>
+<code class="signature">(<a id="flpositivep" href="#flpositivep">flpositive?</a> <var>fl</var>)</code><br>
+<code class="signature">(<a id="flnegativep" href="#flnegativep">flnegative?</a> <var>fl</var>)</code><br>
+<code class="signature">(<a id="floddp" href="#floddp">flodd?</a> <var>ifl</var>)</code><br>
+<code class="signature">(<a id="flevenp" href="#flevenp">fleven?</a> <var>ifl</var>)</code><br>
 </div>
 <p>
-  Returns <code>#t</code> when the argument is an integer flonum, and
-  <code>#f</code> otherwise.
+  These procedures act like their corresponding generic versions
+  in the <span class="report-name">R<sup>7</sup>RS</span>, but
+  type restricted to the flonum in their corresponding library.
 </p>
 
-<div class="feature" id="flzerop">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flzerop">flzero?</a> <var>fl</var>)</code>
-<p>
-  Returns <code>#t</code> when the argument is a zero, and
-  <code>#f</code> otherwise.
-</p>
-</div>
-
-<div class="feature" id="flpositivep">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flpositivep">flpositive?</a> <var>fl</var>)</code>
-</div>
-<p>
-  Returns <code>#t</code> when the argument is greater than 0, and
-  <code>#f</code> otherwise.
-</p>
-
-<div class="feature" id="flnegativep">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flnegativep">flnegative?</a> <var>fl</var>)</code>
-</div>
-<p>
-  Returns <code>#t</code> when the argument is less than 0, and
-  <code>#f</code> otherwise.
-</p>
 <pre
 ><code class="example-code">(flnegative? -0.0) ⇒ #f</code>
 </pre>
-
-<div class="feature" id="floddp">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#floddp">flodd?</a> <var>ifl</var>)</code>
-</div>
-
-<p>
-  Returns <code>#t</code> when the argument is odd, and
-  <code>#f</code> otherwise.
-</p>
-
-<div class="feature" id="flevenp">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flevenp">fleven?</a> <var>ifl</var>)</code>
-</div>
-
-<p>
-  Returns <code>#t</code> when the argument is even, and
-  <code>#f</code> otherwise.
-</p>
 
 <div class="feature" id="flfinitep">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
