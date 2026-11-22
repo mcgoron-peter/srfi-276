@@ -3047,9 +3047,7 @@ invalidOperation exception.</li>
    another NaN.
 </p>
 
-<pre><code>(import (scheme base) (prefix (srfi 276 binary64) f64:))
-
-(define bv (make-bytevector f64:fl-byte-width))
+<pre><code>(define bv (make-bytevector f64:fl-byte-width))
 (bytevector-u8-set! bv 0 #b01000000)
 (bytevector-u8-set! bv 1 #b00001001)
 (bytevector-u8-set! bv 2 #b00100001)
@@ -3131,11 +3129,7 @@ should round-trip NaNs.</p>
 <p>Read <var>string</var> as a number in that representation. This
    procedure must round-trip with <code>number-&gt;string</code>.</p>
 
-<pre><code
->(import (scheme base)
-        (prefix (srfi 276 binary64) f64)
-        (prefix (srfi 276 binary128) f128))</code>
-<code class="example-code">(f128:string->flonum "1e400")</code> ⇒ 1l400
+<pre><code class="example-code">(f128:string->flonum "1e400")</code> ⇒ 1l400
 <code class="example-code">(f64:string->flonum "1e400")</code> ⇒ +inf.0 ; binary64
 <code class="example-code"
 >(let ((v 1l400))
@@ -3537,7 +3531,7 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 </p>
 <pre><code
 >(import (scheme base)
-        (prefix (srfi 276 binary32) f32)
+        (prefix (srfi 276 binary32) f32:)
         (srfi 151)
         (srfi 281))
 
