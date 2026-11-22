@@ -317,9 +317,6 @@ between this SRFI and other standards</a></li>
 the added procedures</h3>
 
 <ol>
-  <li><a href="#flneq"><code>fl!=?</code></a> preserves the fact NaNs are
-      unordered. Hence, <code>(fl!=? <var>x</var> +nan.0)</code> is
-      always false.</li>
   <li>The <a href="#flonum-total-comp">total ordering predicates</a>
       impose a useful ordering when one wants to store floating point
       numbers in an ordered set, without worrying about issues such
@@ -1302,33 +1299,6 @@ flonums.</p>
   Positive infinity compares greater than any finite number.
   Negative infinity compares less than any finite number.
 </p>
-
-<div class="feature" id="flneq">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flneq" id="flonum-neq">fl!=?</a> <var>fl</var> …)</code><br>
-</div>
-
-<p>
-  This predicate returns <code>#t</code> if there exist two values in the list
-  that are not equal.
-  When passed a signaling NaN, this procedure raises the invalidOperation
-  floating-point exception. When given NaN values, this procedure returns
-  <code>#f</code>.
-</p>
-
-<div class="boxed"><p>
-  <span class="boxed-tag">Rationale</span>:
-  Since NaNs are unordered, <code>(not (fl=? <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>))</code>
-  is not the same as
-  <code>(fl!=? <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code>.
-</div>
-
-<pre
-><code class="example-code">(fl!=?)</code> ⇒ #f
-<code class="example-code">(fl!=? 1.0)</code> ⇒ #f
-<code class="example-code">(fl!=? 1.0 2.0)</code> ⇒ #t
-<code class="example-code">(fl!=? 1.0 1.0)</code> ⇒ #f
-<code class="example-code">(fl!=? +nan.0 +nan.0)</code> ⇒ #f</pre>
 
 <div class="feature" id="flonum-total-comp">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
@@ -3742,9 +3712,6 @@ between this SRFI and other standards</h2>
         <code>fl&lt;=?</code>, etc.</td>
     <td><code>&lt;</code>, <code>&lt;=</code>, etc. (F.9.4)</td>
     <td>compareSignalingGreater,<br>compareSignalingGreaterEqual,<br> etc.</td></tr>
-<tr><td><code><a href="#flonum-neq">fl!=?</a></code></td>
-    <td><code>!=</code> (F.9.4)</td>
-    <td>compareQuietNotEqual</td></tr>
 <tr><td><code><a href="#flonum-total-comp">total=?</a></code>, etc.</td>
     <td><code>totalorder</code> (F.10.12.2)</td>
     <td>totalOrder</td></tr>

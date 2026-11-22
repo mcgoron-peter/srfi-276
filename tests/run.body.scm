@@ -82,9 +82,6 @@
 (test-nans-are-unordered)
 (test-non-nans-are-ordered)
 
-(include "fl-not-equal.scm")
-(test-fl!=?)
-
 (include "subtype-predicates.scm")
 (test-flinteger?)
 (test-flzero?)

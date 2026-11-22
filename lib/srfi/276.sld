@@ -71,7 +71,6 @@
            fl>?
            fl<=?
            fl>=?
-           fl!=?
            fltotal=? fltotal<? fltotal>? fltotal<=? fltotal>=?
            flunordered? flordered?
            flinteger?
@@ -203,10 +202,8 @@
   (include "276.new-constants.scm")
   (include "276.serialization.scm")
   (include "276.flonum.scm")
-  (include "276.fl-not-equal.scm")
   (include "276.total.scm")
   (include "276.flordered.scm")
-  (include "276.fl-not-equal.scm")
   (include "276.maxmin.scm")
   (include "276.round-away.scm")
   (include "276.round-quotient-and-remainder.scm")

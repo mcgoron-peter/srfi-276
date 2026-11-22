@@ -165,7 +165,6 @@ ___return(exp);")))
            (rename fl> fl>?)
            (rename fl<= fl<=?)
            (rename fl>= fl>=?)
-           fl!=?
            fltotal=? fltotal<? fltotal>? fltotal<=? fltotal>=?
            flunordered? flordered?
            flinteger?
@@ -175,7 +174,6 @@ ___return(exp);")))
            flnan?
            flnormal? flsubnormal?)
    (include "../../lib/srfi/276.total.scm")
-   (include "../../lib/srfi/276.fl-not-equal.scm")
    (begin
      (define flunordered?
        (c-lambda (double double) bool "___return(isunordered(___arg1, ___arg2));"))
