@@ -1535,7 +1535,7 @@ flonums.</p>
 <code class="signature">(<a href="#flmax-abs-filter-nans" id="flmax-abs-filter-nans">flmax-abs-filter-nans</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin" id="flmin">flmin</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin-abs" id="flmin-abs">flmin-abs</a> <var>fl</var> …)</code><br>
-<code class="signature">(<a href="#flmin-filter-nans" id="flmin-filter-nans">flmin-filter-nans</a> <var>fl</var> …)</code>
+<code class="signature">(<a href="#flmin-filter-nans" id="flmin-filter-nans">flmin-filter-nans</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin-abs-filter-nans" id="flmin-abs-filter-nans">flmin-abs-filter-nans</a> <var>fl</var> …)</code>
 </div>
 
@@ -1547,16 +1547,21 @@ flonums.</p>
 
 <p>
   For <code>flmax</code> and <code>flmax-filter-nans</code>, if no
-  value is given, they return negative infinity. For <code>flmin</code>
-  and <code>flmin-filter-nans</code> procedures, if no value is given,
-  they return positive infinity. For the procedures with <code>abs</code>
-  in them, if they are given no values, they return positive zero.
+  arguments are given, they return negative infinity. For <code>flmin</code>
+  and <code>flmin-filter-nans</code> procedures, if no arguments are given,
+  they return positive infinity. For <code>flmax-abs</code>
+  and <code>flmax-abs-filter-nans</code>, if no arguments are given,
+  they return positive zero.
+  For <code>flmin-abs</code>
+  and <code>flmin-abs-filter-nans</code>, if no arguments are given,
+  they return positive infinity.
+
 </p>
 
 <p>
   If the procedure has <code>filter-nans</code> in its name, then any
   NaN arguments in the input are ignored, unless the input are all NaNs,
-  in which case a NaN is returned. If the procedure doesn't ahve that, then
+  in which case a NaN is returned. If the procedure doesn't have that, then
   the procedure will return a NaN when any argument is a NaN.
 </p>
 
