@@ -401,6 +401,10 @@ the added procedures</h3>
 </p>
 
 <p>
+  The <dfn>rounding mode</dfn> is the global method by which an
+  implementation rounds flonum results when they the infinitely precise
+  value does not fit in the flonum representation. The default rounding
+  mode is implementation defined.
   An operation is <dfn>correctly rounded</dfn> if the returned value is
   the same as if the operation were calculated to infinite precision, and
   then rounded to fit in the resulting representation according to the
@@ -408,12 +412,25 @@ the added procedures</h3>
 </p>
 
 <p>
-  <dfn>Signaling NaN</dfn> and <dfn>quiet NaN</dfn> are defined in the
-  IEEE 754: implementations and representations should differentiate
+  When an operation is <dfn>implementation defined</dfn>, then
+  the behavior for that operation is not specified by this SRFI.
+  The implementation should document what choice or procedure they use
+  for that behavior.
+</p>
+
+<p>
+  A <dfn>NaN</dfn> is a special flonum that is returned when no other
+  sensible flonum return value exists. NaNs are based off of IEEE 754
+  NaNs, but can also correspond to NaR in posit arithmetic.
+</p>
+
+<p>
+  <dfn>Signaling NaN</dfn> and <dfn>quiet NaN</dfn> are two categories
+  of NaNs. Implementations and representations should differentiate
   between the two. If an implementation or representation does not
   differentiate between the two, then all NaNs must be considered quiet.
   Thus, if an implementation has only quiet NaNs, then statements about
-  the behavior of procedures on signaling NaNs do not apply.
+  the behavior of procedures on signaling NaNs are ignored.
 </p>
 
 <p>
@@ -449,13 +466,6 @@ the added procedures</h3>
   exception if the implementation detects that the returned number lies
   strictly between ±<var>b</var><sup>e<sub>min</sub></sup>. Whether or
   not this is detected before or after rounding is implementation defined.
-</p>
-
-<p>
-  When an operation is <dfn>implementation defined</dfn>, then the
-  implementation should document what choice or procedure they use for
-  that behavior. For example, the implementation should document the
-  default rounding mode.
 </p>
 
 <p>
@@ -687,6 +697,19 @@ the added procedures</h3>
 </p>
 
 <h3 id="model"><a href="#model"></a>Floating-point model</h3>
+
+<p>
+  In IEEE formats, flonums are divided into four disjoint categories:
+</p>
+
+<ol>
+  <li>Zero flonums, of which there are precisely two: positive zero
+      and negative zero.</li>
+  <li>Finite nonzero flonums, which are described below.</li>
+  <li>Infinite flonums, of which there are precisely two: positive
+      infinity and negative infinity.</li>
+  <li>NaNs, of which there is at least one.</li>
+</ol>
 
 <p>
 Finite nonzero flonums are modeled as the numbers </p>
