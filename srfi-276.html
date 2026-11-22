@@ -473,6 +473,12 @@ the added procedures</h3>
   returns true always.
 </p>
 
+<p>
+  Certain floating point formats distinguish between <dfn>canonical</dfn>
+  and non-canonical encodings. Flonums in IEEE binary formats are always
+  canonical.
+</p>
+
 <h2 id="precise"><a href="#precise"></a>Precise representation of flonums</h2>
 
 <p>
@@ -1316,10 +1322,11 @@ flonums.</p>
 
 <p>
   Imposes a total ordering on flonums consistent with IEEE 754. The
-  following describes the order:
+  following must be true about the order:
 </p>
 
 <ol>
+  <li>The procedures form a total order.</li>
   <li>If <code>(fl&lt;? <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code>
       returns <code>#t</code>, then
       <code>(fltotal&lt;? <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code> returns
@@ -1352,18 +1359,10 @@ flonums.</p>
 </ol>
 
 <p>
-  Although the ordering is underspecified, any implementation must make
-  choices consistent with the fact that <code>fltotal&lt;?</code> is a
-  total ordering that respects trichotomy. Implementations should order NaNs according
-  to their sign and if they are signalling/quiet, as described in
-  IEEE 754, and should order NaNs with the same sign and
-  signalling/quiet status by the total ordering of their unsigned integer
-  payloads.
-</p>
-
-<p>
-  There is no requirement that the order be total when one of the arguments
-  is a non-canonical flonum.
+  Implementations should order NaNs according to their sign and if they
+  are signalling/quiet, as described in IEEE 754, and should order NaNs
+  with the same sign and signalling/quiet status by the total ordering
+  of their unsigned integer payloads.
 </p>
 
 <div class="boxed">
