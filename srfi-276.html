@@ -3772,12 +3772,11 @@ Only the name of ⟨<var>rounding-mode symbol</var>⟩ is significant.
 
 <p>
   As an example, here is how a simplified form of
-  <code><a href="#fltruncate-quotient">fltruncate-quotient</a></code>
-  could be implemented:
+  <code>flquotient</code> could be implemented:
 </p>
 
 <pre
->(define (fltruncate-quotient fl1 fl2)
+>(define (flquotient fl1 fl2)
   (let ((trial (fl/ fl1 fl2)))
     (if (flinfinite? trial)
         trial
